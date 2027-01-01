@@ -10,3 +10,4 @@ textarea{flex:1;min-width:12rem}
 #chat{min-height:40vh;margin:1rem 0}
 .msg{white-space:pre-wrap;border-bottom:1px solid var(--rule);padding:.7rem 0}
 .user{font-weight:bold}
+.katex-display{overflow-x:auto;overflow-y:hidden}

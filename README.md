@@ -49,6 +49,7 @@ _Add: home page, model loading, a two-turn conversation (save in `docs/`)._
 _Ask 3–5 students to try it; note what they said and what you changed._
 
 ## Citations
+- KaTeX (math display): https://katex.org
 - WebLLM: https://github.com/mlc-ai/web-llm
 - Qwen2.5 (Alibaba) and Llama 3.2 (Meta) models, under their own licenses
 
