@@ -10,12 +10,26 @@ try { history = parseHistory(localStorage.getItem(KEY)); } catch { /* storage bl
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(history)); } catch { /* keep in memory */ } };
 const setStatus = (text) => { $("status").textContent = text; };
 
+// Turns LaTeX such as \[ \frac{a}{b} \] into textbook-style math.
+// If KaTeX did not load, the raw text stays visible.
+function showMath(el) {
+  window.renderMathInElement?.(el, {
+    delimiters: [
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false },
+      { left: "$$", right: "$$", display: true },
+    ],
+    throwOnError: false,
+  });
+}
+
 // textContent (never innerHTML) stops typed or generated HTML from running.
 function addMessage(role, text) {
   const el = document.createElement("div");
   el.className = `msg ${role}`;
   el.textContent = text;
   $("chat").append(el);
+  showMath(el);
   el.scrollIntoView({ block: "nearest" });
   return el;
 }
@@ -56,6 +70,7 @@ async function ask(event) {
     });
     let answer = "";
     for await (const chunk of stream) bubble.textContent = answer += chunk.choices[0]?.delta?.content ?? "";
+    showMath(bubble);
     history.push({ role: "user", content: input.text }, { role: "assistant", content: answer });
     save();
     $("input").value = "";
